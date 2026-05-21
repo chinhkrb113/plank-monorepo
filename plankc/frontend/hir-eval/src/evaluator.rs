@@ -2,7 +2,9 @@ use plank_core::{DenseIndexMap, IndexVec, list_of_lists::ListOfLists, newtype_in
 use plank_hir::{self as hir, ConstId, Hir};
 use plank_mir as mir;
 use plank_session::{MaybePoisoned, Poisoned, SourceSpan, StrId};
-use plank_values::{DefOrigin, Field, Type, TypeId, TypeInterner, Value, ValueId, ValueInterner};
+use plank_values::{
+    DefOrigin, Field, Type, TypeId, TypeInterner, TypeName, Value, ValueId, ValueInterner,
+};
 
 use crate::{
     diagnostics::DiagCtx,
@@ -145,7 +147,7 @@ impl<'a> Evaluator<'a> {
             return;
         };
         if r#struct.name.get().is_none() {
-            r#struct.name.set(Some(name));
+            r#struct.name.set(Some(TypeName::Plain(name)));
         }
     }
 
